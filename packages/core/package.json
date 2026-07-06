@@ -1,0 +1,20 @@
+{
+  "name": "@mcodefine/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@mcodefine/git-adapter": "workspace:*",
+    "@mcodefine/issue-schema": "workspace:*",
+    "@mcodefine/langgraph-runtime": "workspace:*",
+    "@mcodefine/model-gateway": "workspace:*",
+    "@mcodefine/shared": "workspace:*",
+    "@mcodefine/storage": "workspace:*"
+  }
+}

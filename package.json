@@ -1,0 +1,22 @@
+{
+  "name": "mcodefine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "check": "pnpm -r check",
+    "dev": "pnpm --filter @mcodefine/cli dev",
+    "dev:desktop": "pnpm --filter @mcodefine/desktop dev",
+    "dev:cli": "pnpm --filter @mcodefine/cli build && pnpm --filter @mcodefine/cli start",
+    "mcodefine": "pnpm --filter @mcodefine/cli start"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.32",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.7.0"
+}

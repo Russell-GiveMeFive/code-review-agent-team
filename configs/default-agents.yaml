@@ -1,0 +1,26 @@
+agents:
+  orchestrator:
+    provider: mock
+    model: mock-reviewer
+    temperature: 0.1
+    maxOutputTokens: 1000
+  bug_reviewer:
+    provider: mock
+    model: mock-reviewer
+    temperature: 0.1
+    maxOutputTokens: 2000
+  security_reviewer:
+    provider: mock
+    model: mock-reviewer
+    temperature: 0.1
+    maxOutputTokens: 2000
+  test_reviewer:
+    provider: mock
+    model: mock-reviewer
+    temperature: 0.1
+    maxOutputTokens: 2000
+  judge:
+    provider: mock
+    model: mock-reviewer
+    temperature: 0
+    maxOutputTokens: 2000
