@@ -36,7 +36,7 @@
         <path d="M19 12a7.25 7.25 0 0 0-.08-1.06l2-1.55-2-3.46-2.37.96a7.3 7.3 0 0 0-1.84-1.06L14.35 3h-4.7l-.36 2.83a7.3 7.3 0 0 0-1.84 1.06l-2.37-.96-2 3.46 2 1.55A7.25 7.25 0 0 0 5 12c0 .36.03.71.08 1.06l-2 1.55 2 3.46 2.37-.96c.55.45 1.17.81 1.84 1.06l.36 2.83h4.7l.36-2.83a7.3 7.3 0 0 0 1.84-1.06l2.37.96 2-3.46-2-1.55c.05-.35.08-.7.08-1.06Z" />
       </symbol>
       <symbol id="icon-play" viewBox="0 0 24 24">
-        <path d="M8 5.75v12.5L18 12 8 5.75Z" />
+        <path d="M8 5.75v12.5L18 12 8 5.75Z" fill="currentColor" stroke="none" />
       </symbol>
       <symbol id="icon-copy" viewBox="0 0 24 24">
         <rect x="8" y="8" width="11" height="11" rx="2" />
@@ -47,6 +47,58 @@
       </symbol>
       <symbol id="icon-plus" viewBox="0 0 24 24">
         <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-bug" viewBox="0 0 24 24">
+        <path d="M8 8V6.5a4 4 0 0 1 8 0V8" />
+        <rect x="6" y="8" width="12" height="11" rx="4" />
+        <path d="M4 12h2M18 12h2M4 17h2.5M18 17H21M4.5 7 6 8M19.5 7 18 8M12 12v7" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 5.5v5.75c0 4.5 3 8 7 9.75 4-1.75 7-5.25 7-9.75V5.5L12 3Z" />
+        <path d="m9 12.5 2 2 4-4" />
+      </symbol>
+      <symbol id="icon-flask" viewBox="0 0 24 24">
+        <path d="M10 3v6L4.5 18a2 2 0 0 0 1.75 3h11.5a2 2 0 0 0 1.75-3L14 9V3" />
+        <path d="M9 3h6M7.5 14h9" />
+      </symbol>
+      <symbol id="icon-gavel" viewBox="0 0 24 24">
+        <path d="m13.5 5.5 5 5M11 8l5 5M9 10l5 5" />
+        <path d="m4 20 8-8M14 21h7" />
+      </symbol>
+      <symbol id="icon-brain" viewBox="0 0 24 24">
+        <path d="M9 5a3 3 0 0 0-3 3v1a3 3 0 0 0-2 2.83V13a3 3 0 0 0 2 2.83V17a3 3 0 0 0 3 3h1V5H9Z" />
+        <path d="M15 5a3 3 0 0 1 3 3v1a3 3 0 0 1 2 2.83V13a3 3 0 0 1-2 2.83V17a3 3 0 0 1-3 3h-1V5h1Z" />
+        <path d="M10 9h4M10 13h4M10 17h4" />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v5M12 16.5v.01" />
+      </symbol>
+      <symbol id="icon-coin" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M14 9.5a2 2 0 0 0-4 0c0 2.5 4 1.5 4 4a2 2 0 0 1-4 0M12 6v1M12 17v1" />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 2" />
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m9 6 6 6-6 6" />
+      </symbol>
+      <symbol id="icon-branch" viewBox="0 0 24 24">
+        <circle cx="6.5" cy="5.5" r="2" />
+        <circle cx="6.5" cy="18.5" r="2" />
+        <circle cx="17.5" cy="8.5" r="2" />
+        <path d="M6.5 7.5v9M6.5 12.5c0-2.5 2-4 5.5-4h3.5" />
+      </symbol>
+      <symbol id="icon-command" viewBox="0 0 24 24">
+        <path d="M9 15v2a2 2 0 1 1-2-2h10a2 2 0 1 1-2 2v-2M15 9V7a2 2 0 1 1 2 2H7a2 2 0 1 1 2-2v2" />
+        <rect x="9" y="9" width="6" height="6" rx="1" />
+      </symbol>
+      <symbol id="icon-dfx" viewBox="0 0 24 24">
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="m10.5 12 1 1 2-2" />
       </symbol>
     </svg>
     <main class="app-shell">
@@ -63,10 +115,12 @@
           <button class="nav-item active" type="button" data-view="review">
             <svg class="nav-icon"><use href="#icon-review"></use></svg>
             Review
+            <span class="nav-shortcut">⌘R</span>
           </button>
           <button class="nav-item" type="button" data-view="search">
             <svg class="nav-icon"><use href="#icon-search"></use></svg>
             Search
+            <span class="nav-shortcut">⌘K</span>
           </button>
           <button class="nav-item" type="button" data-view="history">
             <svg class="nav-icon"><use href="#icon-history"></use></svg>
@@ -95,11 +149,12 @@
         <section class="sidebar-section">
           <h2>Agent Team</h2>
           <div class="agent-stack">
-            <span>orchestrator</span>
-            <span>bug reviewer</span>
-            <span>security reviewer</span>
-            <span>test reviewer</span>
-            <span>judge</span>
+            <span data-role="orchestrator">orchestrator</span>
+            <span data-role="bug">bug reviewer</span>
+            <span data-role="security">security reviewer</span>
+            <span data-role="test">test reviewer</span>
+            <span data-role="dfx">dfx reviewer</span>
+            <span data-role="judge">judge</span>
           </div>
         </section>
 
@@ -115,14 +170,19 @@
       <section class="main">
         <header class="topbar">
           <div class="top-tabs">
-            <span>Overview</span>
+            <span class="tab-crumb">Overview</span>
+            <span class="tab-sep">/</span>
             <strong>Review</strong>
+            <span class="branch-chip">
+              <svg><use href="#icon-branch"></use></svg>
+              main
+            </span>
           </div>
           <div class="top-actions">
-            <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh">
+            <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh" title="Re-run last review (⌘R)">
               <svg><use href="#icon-refresh"></use></svg>
             </button>
-            <button id="settings-button" class="icon-button" type="button" aria-label="Settings">
+            <button id="settings-button" class="icon-button" type="button" aria-label="Settings" title="Settings">
               <svg><use href="#icon-settings"></use></svg>
             </button>
           </div>
@@ -134,7 +194,7 @@
             <div class="hero-line">
               <div>
                 <h1>Review Console</h1>
-                <p>选择一个 Git 仓库，运行多 agent review，并查看问题与模型调用。</p>
+                <p>选择一个 Git 仓库，运行多 agent review，并查看问题与模型调用记录。</p>
               </div>
               <div id="status" class="status idle">Idle</div>
             </div>
@@ -143,7 +203,7 @@
           <form id="review-form" class="review-form">
             <div class="section-label">Review setup</div>
             <label class="repo-field">
-              <svg class="search-icon"><use href="#icon-search"></use></svg>
+              <svg class="search-icon"><use href="#icon-folder"></use></svg>
               <input id="repo-path" name="repoPath" value="/Users/minimax/Desktop/Projects/code-review-agent-team/examples/sample-repo" />
               <button id="browse-button" class="browse-button" type="button">Browse</button>
             </label>
@@ -180,7 +240,7 @@
                 </select>
               </label>
 
-              <button id="run-button" type="submit">
+              <button id="run-button" type="submit" class="primary">
                 <svg class="button-icon"><use href="#icon-play"></use></svg>
                 Run Review
               </button>
@@ -193,29 +253,36 @@
           </form>
 
           <section class="summary-grid">
-            <div class="metric">
+            <div class="metric" data-tone="issues">
+              <div class="metric-icon"><svg><use href="#icon-alert"></use></svg></div>
               <span>Total Issues</span>
               <strong id="metric-issues">0</strong>
             </div>
-            <div class="metric">
+            <div class="metric" data-tone="cost">
+              <div class="metric-icon"><svg><use href="#icon-coin"></use></svg></div>
               <span>Cost</span>
               <strong id="metric-cost">$0.0000</strong>
             </div>
-            <div class="metric">
+            <div class="metric" data-tone="latency">
+              <div class="metric-icon"><svg><use href="#icon-clock"></use></svg></div>
               <span>Latency</span>
               <strong id="metric-latency">0ms</strong>
             </div>
-            <div class="metric">
+            <div class="metric" data-tone="provider">
+              <div class="metric-icon"><svg><use href="#icon-models"></use></svg></div>
               <span>Provider</span>
-              <strong>mock</strong>
+              <strong id="metric-provider">mock</strong>
             </div>
           </section>
 
           <section class="results-layout">
             <section class="panel issue-panel">
               <div class="panel-head">
-                <h3>Issues</h3>
-                <span id="issue-count">No run yet</span>
+                <div class="panel-head-title">
+                  <svg><use href="#icon-alert"></use></svg>
+                  <h3>Issues</h3>
+                </div>
+                <span class="chip" id="issue-count">No run yet</span>
               </div>
               <div id="issues" class="issues empty">
                 <p>选择 repo 和 target 后运行 review，结果会显示在这里。</p>
@@ -224,8 +291,11 @@
 
             <section class="panel metrics-panel">
               <div class="panel-head">
-                <h3>Agent Metrics</h3>
-                <span>per call</span>
+                <div class="panel-head-title">
+                  <svg><use href="#icon-brain"></use></svg>
+                  <h3>Agent Metrics</h3>
+                </div>
+                <span class="chip">per call</span>
               </div>
               <div id="model-calls" class="calls empty">
                 <p>暂无模型调用记录。</p>
@@ -250,8 +320,11 @@
           </label>
           <section class="panel">
             <div class="panel-head">
-              <h3>Matches</h3>
-              <span id="search-count">No query</span>
+              <div class="panel-head-title">
+                <svg><use href="#icon-search"></use></svg>
+                <h3>Matches</h3>
+              </div>
+              <span class="chip" id="search-count">No query</span>
             </div>
             <div id="search-results" class="issues empty">
               <p>输入关键词后会在这里显示匹配结果。</p>
@@ -265,14 +338,17 @@
             <div class="hero-line">
               <div>
                 <h1>Review History</h1>
-                <p>当前会话中的 review 运行记录。后续会接入 SQLite 持久化。</p>
+                <p>本地 SQLite 保存的 review 运行记录，可以恢复到当时的 target 与结果。</p>
               </div>
             </div>
           </section>
           <section class="panel">
             <div class="panel-head">
-              <h3>Runs</h3>
-              <span id="history-count">0 runs</span>
+              <div class="panel-head-title">
+                <svg><use href="#icon-history"></use></svg>
+                <h3>Runs</h3>
+              </div>
+              <span class="chip" id="history-count">0 runs</span>
             </div>
             <div id="history-list" class="history-list empty">
               <p>暂无历史记录。</p>
@@ -286,16 +362,26 @@
             <div class="hero-line">
               <div>
                 <h1>Agent Model Routing</h1>
-                <p>当前 MVP 默认使用 mock provider；这里展示 agent 与模型分配。</p>
+                <p>当前 MVP 默认使用 mock provider；这里展示每个 agent 绑定的模型。</p>
               </div>
             </div>
           </section>
-          <section class="model-grid">
-            <article class="model-row"><span>orchestrator</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
-            <article class="model-row"><span>bug reviewer</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
-            <article class="model-row"><span>security reviewer</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
-            <article class="model-row"><span>test reviewer</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
-            <article class="model-row"><span>judge</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-head-title">
+                <svg><use href="#icon-models"></use></svg>
+                <h3>Routing</h3>
+              </div>
+              <span class="chip">6 agents</span>
+            </div>
+            <section class="model-grid">
+              <article class="model-row"><span>orchestrator</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
+              <article class="model-row"><span>bug reviewer</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
+              <article class="model-row"><span>security reviewer</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
+              <article class="model-row"><span>test reviewer</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
+              <article class="model-row"><span>dfx reviewer</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
+              <article class="model-row"><span>judge</span><strong data-model-route>mock / mock-reviewer</strong><svg><use href="#icon-check"></use></svg></article>
+            </section>
           </section>
         </div>
 
@@ -309,35 +395,44 @@
               </div>
             </div>
           </section>
-          <section class="settings-list">
-            <label class="setting-row">
-              <span>Default target</span>
-              <select id="settings-default-target">
-                <option value="staged">staged</option>
-                <option value="unstaged">unstaged</option>
-              </select>
-            </label>
-            <label class="setting-row">
-              <span>Default privacy</span>
-              <select id="settings-default-privacy">
-                <option value="diff_plus_context">diff + context</option>
-                <option value="diff_only">diff only</option>
-                <option value="local_only">local only</option>
-              </select>
-            </label>
-            <label class="setting-row">
-              <span>Provider</span>
-              <select id="settings-provider">
-                <option value="mock">mock</option>
-                <option value="openai">openai</option>
-                <option value="openrouter">openrouter</option>
-                <option value="ollama">ollama</option>
-              </select>
-            </label>
-            <label class="setting-row">
-              <span>Model</span>
-              <input id="settings-model" value="mock-reviewer" placeholder="gpt-4.1 / qwen2.5-coder / anthropic/claude-sonnet" />
-            </label>
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-head-title">
+                <svg><use href="#icon-settings"></use></svg>
+                <h3>Preferences</h3>
+              </div>
+              <span class="chip">local</span>
+            </div>
+            <section class="settings-list">
+              <label class="setting-row">
+                <span>Default target</span>
+                <select id="settings-default-target">
+                  <option value="staged">staged</option>
+                  <option value="unstaged">unstaged</option>
+                </select>
+              </label>
+              <label class="setting-row">
+                <span>Default privacy</span>
+                <select id="settings-default-privacy">
+                  <option value="diff_plus_context">diff + context</option>
+                  <option value="diff_only">diff only</option>
+                  <option value="local_only">local only</option>
+                </select>
+              </label>
+              <label class="setting-row">
+                <span>Provider</span>
+                <select id="settings-provider">
+                  <option value="mock">mock</option>
+                  <option value="openai">openai</option>
+                  <option value="openrouter">openrouter</option>
+                  <option value="ollama">ollama</option>
+                </select>
+              </label>
+              <label class="setting-row">
+                <span>Model</span>
+                <input id="settings-model" value="mock-reviewer" placeholder="gpt-4.1 / qwen2.5-coder / anthropic/claude-sonnet" />
+              </label>
+            </section>
           </section>
         </div>
       </section>

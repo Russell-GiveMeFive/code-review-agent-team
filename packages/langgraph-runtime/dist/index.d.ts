@@ -11,6 +11,7 @@ export type AgentConfig = {
     bug_reviewer: AgentModelConfig;
     security_reviewer: AgentModelConfig;
     test_reviewer: AgentModelConfig;
+    dfx_reviewer: AgentModelConfig;
     judge: AgentModelConfig;
 };
 export type ReviewRuntimeRequest = {

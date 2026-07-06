@@ -169,6 +169,72 @@ function buildMockIssues(prompt: string, agentRole: string): unknown[] {
       confidence: 0.58,
       evidence: ["mock provider keyword scan"],
     });
+    // 故意生成一个低置信度 issue 用来验证 Judge Engine 的 rubric 过滤
+    issues.push({
+      title: "可能存在变量命名不够规范",
+      severity: "nit",
+      category: "style",
+      file: "unknown",
+      description: "diff 中的变量命名可以更精确一些。",
+      risk: "低影响。",
+      suggestion: "建议 code owner 复核命名习惯。",
+      confidence: 0.35,
+      evidence: ["mock provider low-confidence probe"],
+    });
+  }
+  if (agentRole === "dfx_reviewer") {
+    if (/console\.log|print\(|println!|fmt\.Println/i.test(prompt)) {
+      issues.push({
+        title: "生产代码中出现临时调试输出，缺少结构化日志",
+        severity: "medium",
+        category: "dfx",
+        file: "unknown",
+        description: "diff 中出现 console.log / print 等直接输出，没有走结构化 logger。",
+        risk: "Observability 缺口：日志无法被采集、过滤、告警，事故时难以定位；同时会污染生产日志噪音。",
+        suggestion: "改用项目统一的 logger（如 pino/winston/slog），带 level 和结构化字段；调试输出应在提交前删除。",
+        confidence: 0.72,
+        evidence: ["mock provider · dfx observability lens"],
+      });
+    }
+    if (/try\s*\{|catch\s*\(|throw\s+new/i.test(prompt) || /await\s+fetch|http\.|axios|request\(/i.test(prompt)) {
+      issues.push({
+        title: "外部调用/异常路径缺少超时、重试或降级策略",
+        severity: "high",
+        category: "dfx",
+        file: "unknown",
+        description: "diff 中涉及网络调用或异常处理，但未见明确的 timeout / retry / fallback / circuit breaker 配置。",
+        risk: "Reliability 缺口：外部依赖抖动时会级联放大，可能拖垮上游；缺少幂等设计还会导致重复副作用。",
+        suggestion: "为外部调用显式设置 timeout；对幂等操作补充有界重试（指数退避 + jitter）；关键路径提供降级返回。",
+        confidence: 0.66,
+        evidence: ["mock provider · dfx reliability lens"],
+      });
+    }
+    if (/magic|const\s+\w+\s*=\s*\d{2,}|\b(3600|86400|1000|4096|8192)\b/i.test(prompt)) {
+      issues.push({
+        title: "存在 magic number，缺少命名常量或配置化",
+        severity: "low",
+        category: "dfx",
+        file: "unknown",
+        description: "代码中出现了未命名的数字常量（如超时时长、缓冲区大小），语义不明确。",
+        risk: "Maintainability 缺口：后续调整需在多处搜索替换，容易漏改；配置化缺失导致灰度/回滚困难。",
+        suggestion: "抽取为具名常量或运行时配置项（env / feature flag），并在命名中体现单位（如 `TIMEOUT_MS`）。",
+        confidence: 0.55,
+        evidence: ["mock provider · dfx maintainability lens"],
+      });
+    }
+    if (/process\.env|config\.|getenv|os\.environ/i.test(prompt) && !/default|fallback|\|\|\s*['"]/i.test(prompt)) {
+      issues.push({
+        title: "配置读取缺少默认值或校验",
+        severity: "medium",
+        category: "dfx",
+        file: "unknown",
+        description: "读取配置/环境变量时未见 default 或类型校验。",
+        risk: "Operability 缺口：配置缺失时服务会在运行时才发现，无法快速回滚；类型错误可能在生产才暴露。",
+        suggestion: "启动时集中校验配置（如 zod schema），提供合理默认值，并在健康检查中暴露关键配置状态。",
+        confidence: 0.62,
+        evidence: ["mock provider · dfx operability lens"],
+      });
+    }
   }
   return issues;
 }

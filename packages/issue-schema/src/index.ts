@@ -17,7 +17,8 @@ export type IssueCategory =
   | "performance"
   | "test"
   | "style"
-  | "architecture";
+  | "architecture"
+  | "dfx";
 
 export type ReviewIssue = {
   id: string;

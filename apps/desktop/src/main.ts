@@ -127,6 +127,7 @@ function createAgentConfig(provider: string, model: string): NonNullable<ReviewR
     bug_reviewer: { provider, model, temperature: 0.1, maxOutputTokens: 3000 },
     security_reviewer: { provider, model, temperature: 0.1, maxOutputTokens: 3000 },
     test_reviewer: { provider, model, temperature: 0.1, maxOutputTokens: 2200 },
+    dfx_reviewer: { provider, model, temperature: 0.1, maxOutputTokens: 2800 },
     judge: { provider, model, temperature: 0, maxOutputTokens: 2400 },
   };
 }
