@@ -174,6 +174,7 @@ function createDefaultAgentConfig(): AgentConfig {
     bug_reviewer: { provider: "mock", model: "mock-reviewer", temperature: 0.1, maxOutputTokens: 2000 },
     security_reviewer: { provider: "mock", model: "mock-reviewer", temperature: 0.1, maxOutputTokens: 2000 },
     test_reviewer: { provider: "mock", model: "mock-reviewer", temperature: 0.1, maxOutputTokens: 2000 },
+    dfx_reviewer: { provider: "mock", model: "mock-reviewer", temperature: 0.1, maxOutputTokens: 2400 },
     judge: { provider: "mock", model: "mock-reviewer", temperature: 0, maxOutputTokens: 2000 },
   };
 }

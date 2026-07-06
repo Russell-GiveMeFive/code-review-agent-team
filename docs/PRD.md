@@ -309,6 +309,42 @@ mcodefine benchmark --dataset builtin
 }
 ```
 
+### 5.4 Review 哲学与 Scoring Rubric
+
+MCodeFine 采纳 Google Engineering Practices 的核心原则作为北极星：
+
+> **A CL should be approved iff it improves the overall code health of the system, even if it isn't perfect.**
+
+所有 agent 的 prompt 都以这句话为最终判据 —— 不追求完美，只问"改了这个问题，代码库是否变得更健康"。
+
+#### 5.4.1 Severity Rubric
+
+| 等级 | 定义 | 是否阻塞 merge |
+| --- | --- | --- |
+| critical | 会导致生产事故、数据丢失、安全漏洞、合规违规 | 必须修 |
+| high | 会导致功能不正常、明显性能退化、用户可感知的错误 | 强烈建议修 |
+| medium | 影响可维护性、可读性、有潜在风险但不会立刻出事 | 有时间就修 |
+| low | 改了更好，不改也 OK；属于 nice-to-have | 否 |
+| nit | 纯个人偏好或极小改进 | 否（默认不报，除非 mode=deep） |
+
+#### 5.4.2 Confidence Rubric
+
+| 分数 | 含义 |
+| --- | --- |
+| 0.9+ | 有明确证据（能指出具体行、能构造 failing case），几乎不可能是误报 |
+| 0.7 - 0.9 | 大概率是问题，但可能有 agent 不知道的上下文 |
+| 0.5 - 0.7 | 值得让 reviewer 看一眼，agent 自己也不完全确定 |
+| < 0.5 | 不报出来，宁可漏报也不制造噪音 |
+
+#### 5.4.3 Runtime 兜底
+
+Judge Engine 在合并 issue 前会 **强制应用 rubric** —— 即使 specialist agent 没听 prompt，runtime 也会：
+
+- 砍掉所有 `confidence < 0.5` 的 issue
+- 砍掉 `severity = nit` 的 issue（除非 `mode = deep`）
+- 按 severity 排序，同 severity 内按 confidence 降序
+- 在 `summary.notes` 中告诉用户被砍了几个（保持 rubric 透明）
+
 ## 6. LangGraph Agent Team 设计
 
 ### 6.1 核心理念
@@ -336,8 +372,27 @@ MCodeFine 的 review 流程不是由单个模型完成，而是由多个 agent �
 | Test Agent | 检查测试缺失、测试质量、case 覆盖。 | 中等成本模型。 |
 | Style Agent | 检查命名、可读性、规范一致性。 | 低成本模型。 |
 | Architecture Agent | 检查模块边界、抽象、耦合、breaking change。 | 强推理模型。 |
+| **DFX Agent** | **Reliability / Observability / Maintainability / Operability 四维生产就绪度审查。** | **强推理模型（判断需要工程 sense）。** |
 | Patch Agent | 生成可应用 patch。 | 强代码生成模型。 |
 | Judge Agent | 去重、校验、排序、裁定最终 issue。 | 强推理模型。 |
+
+### 6.2.1 DFX Agent 详细边界
+
+DFX（Design for X）Agent 的核心命题是：**LLM 时代实现功能已是基线，真正决定 coding 水平的是生产就绪度**。它覆盖其他 agent 不管的横切质量维度。
+
+| 维度 | 关注点 |
+| --- | --- |
+| Reliability | 错误处理完整性、超时/重试/降级/熔断、幂等性、并发/竞态、事务边界、失败恢复路径。 |
+| Observability | 关键路径 log/metric/trace 覆盖、error 可定位性、异常上报、变更可排障性。 |
+| Maintainability | 命名达意、magic number、耦合度、抽象恰当性、可读性、注释解释 why、死代码、代码嗅觉。 |
+| Operability | 配置管理、feature flag、健康检查、灰度/回滚安全性、部署可控性、运行时可调优。 |
+
+**严格分工，避免与其他 agent 重叠**：
+
+- Bug 类问题（null / 类型 / 边界）→ Bug Reviewer
+- Security 类问题（注入 / 敏感信息）→ Security Reviewer
+- Test 缺失 → Test Reviewer
+- 纯 lint 级别建议不在 DFX 范围（DFX 只报告有工程价值的 quality 问题）
 
 ### 6.3 MVP Agent 范围
 
@@ -350,6 +405,7 @@ MVP 不需要一开始实现所有 agent。
 - Bug Review Agent
 - Security Agent
 - Test Agent
+- **DFX Agent**（工程质量守门员，与其他 agent 严格分工）
 - Judge Agent
 
 后续再扩展：

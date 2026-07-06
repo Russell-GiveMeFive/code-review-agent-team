@@ -24,7 +24,7 @@ export type ReviewTarget = {
     endLine: number;
 };
 export type IssueSeverity = "critical" | "high" | "medium" | "low" | "nit";
-export type IssueCategory = "bug" | "security" | "performance" | "test" | "style" | "architecture";
+export type IssueCategory = "bug" | "security" | "performance" | "test" | "style" | "architecture" | "dfx";
 export type ReviewIssue = {
     id: string;
     runId: string;

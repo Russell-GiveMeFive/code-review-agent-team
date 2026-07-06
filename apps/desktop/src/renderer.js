@@ -8,6 +8,7 @@ const issueCountEl = document.querySelector("#issue-count");
 const metricIssues = document.querySelector("#metric-issues");
 const metricCost = document.querySelector("#metric-cost");
 const metricLatency = document.querySelector("#metric-latency");
+const metricProvider = document.querySelector("#metric-provider");
 const runButton = document.querySelector("#run-button");
 const repoPathInput = document.querySelector("#repo-path");
 const browseButton = document.querySelector("#browse-button");
@@ -25,6 +26,34 @@ const defaultPrivacy = document.querySelector("#settings-default-privacy");
 const providerSelect = document.querySelector("#settings-provider");
 const modelInput = document.querySelector("#settings-model");
 const modelRoutes = [...document.querySelectorAll("[data-model-route]")];
+const topbarCurrent = document.querySelector(".top-tabs strong");
+
+const VIEW_LABELS = {
+  review: "Review",
+  search: "Search",
+  history: "History",
+  models: "Models",
+  settings: "Settings",
+};
+
+const AGENT_ICONS = {
+  bug_reviewer: "#icon-bug",
+  security_reviewer: "#icon-shield",
+  test_reviewer: "#icon-flask",
+  dfx_reviewer: "#icon-dfx",
+  judge: "#icon-gavel",
+  orchestrator: "#icon-brain",
+};
+
+const CATEGORY_ICONS = {
+  bug: "#icon-bug",
+  security: "#icon-shield",
+  test: "#icon-flask",
+  performance: "#icon-clock",
+  style: "#icon-review",
+  architecture: "#icon-brain",
+  dfx: "#icon-dfx",
+};
 
 let lastRequest = null;
 let lastResponse = null;
@@ -97,6 +126,26 @@ providerSelect.addEventListener("change", () => {
 
 modelInput.addEventListener("input", updateModelRoutes);
 
+document.addEventListener("keydown", (event) => {
+  const meta = event.metaKey || event.ctrlKey;
+  if (!meta) return;
+  const key = event.key.toLowerCase();
+  if (key === "k") {
+    event.preventDefault();
+    switchView("search");
+    setTimeout(() => globalSearch?.focus(), 20);
+  } else if (key === "r") {
+    event.preventDefault();
+    if (lastRequest) void runReview(lastRequest);
+    else void runCurrentReview();
+  } else if (key === "enter" && document.activeElement !== runButton) {
+    if (document.querySelector("#view-review")?.classList.contains("active")) {
+      event.preventDefault();
+      void runCurrentReview();
+    }
+  }
+});
+
 void loadPersistentHistory();
 updateModelRoutes();
 
@@ -147,6 +196,9 @@ function switchView(name) {
   for (const item of document.querySelectorAll(".nav-item")) {
     item.classList.toggle("active", item.dataset.view === name);
   }
+  if (topbarCurrent && VIEW_LABELS[name]) {
+    topbarCurrent.textContent = VIEW_LABELS[name];
+  }
 }
 
 function addHistory(request, response) {
@@ -164,15 +216,27 @@ function addHistory(request, response) {
 function renderReview(response) {
   metricIssues.textContent = String(response.summary.totalIssues);
   metricCost.textContent = `$${response.metrics.totalCost.toFixed(4)}`;
-  metricLatency.textContent = `${response.metrics.totalLatencyMs}ms`;
-  issueCountEl.textContent = response.summary.title;
+  metricLatency.textContent = formatLatency(response.metrics.totalLatencyMs);
+  if (metricProvider) {
+    const uniqueProviders = [
+      ...new Set(response.metrics.modelCalls.map((call) => call.provider)),
+    ];
+    metricProvider.textContent = uniqueProviders.join(" · ") || providerSelect.value;
+  }
+  issueCountEl.textContent = response.summary.totalIssues > 0
+    ? `${response.summary.totalIssues} found`
+    : "clean";
 
   if (response.issues.length === 0) {
     issuesEl.className = "issues empty";
-    issuesEl.innerHTML = "<p>没有发现明确问题。</p>";
+    issuesEl.innerHTML = `
+      <p><strong style="display:block;color:var(--text-strong);font-size:14px;font-weight:660;margin-bottom:4px;">No issues found</strong>
+      本次 review 没有发现明确问题。可以尝试切换 mode 或调整 privacy 策略再跑一次。</p>
+    `;
   } else {
     issuesEl.className = "issues";
     issuesEl.innerHTML = response.issues.map(renderIssue).join("");
+    bindIssueToggles();
   }
 
   if (response.metrics.modelCalls.length === 0) {
@@ -182,6 +246,20 @@ function renderReview(response) {
     callsEl.className = "calls";
     callsEl.innerHTML = response.metrics.modelCalls.map(renderCall).join("");
   }
+}
+
+function bindIssueToggles() {
+  for (const issue of issuesEl.querySelectorAll(".issue")) {
+    issue.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement) return;
+      issue.classList.toggle("expanded");
+    });
+  }
+}
+
+function formatLatency(ms) {
+  if (ms < 1000) return `${ms}ms`;
+  return `${(ms / 1000).toFixed(2)}s`;
 }
 
 function renderSearch(query) {
@@ -204,12 +282,20 @@ function renderSearch(query) {
     [call.agentRole, call.provider, call.model, call.status].join(" ").toLowerCase().includes(value),
   );
 
-  searchCount.textContent = `${issues.length + calls.length} matches`;
-  searchResults.className = issues.length + calls.length > 0 ? "issues" : "issues empty";
-  searchResults.innerHTML =
-    issues.map(renderIssue).join("") +
-    calls.map(renderCall).join("") ||
-    "<p>没有匹配结果。</p>";
+  const total = issues.length + calls.length;
+  searchCount.textContent = `${total} match${total === 1 ? "" : "es"}`;
+
+  if (total === 0) {
+    searchResults.className = "issues empty";
+    searchResults.innerHTML = `<p>没有匹配到 "${escapeHtml(query)}"。试试用 file 名或 agent 角色搜索。</p>`;
+    return;
+  }
+
+  searchResults.className = "issues";
+  searchResults.innerHTML = issues.map(renderIssue).join("") + calls.map(renderCall).join("");
+  for (const issue of searchResults.querySelectorAll(".issue")) {
+    issue.addEventListener("click", () => issue.classList.toggle("expanded"));
+  }
 }
 
 function renderHistory() {
@@ -225,9 +311,9 @@ function renderHistory() {
     .map(
       (item) => `
         <button class="history-row" type="button" data-run-id="${escapeHtml(item.id)}">
-          <span>${escapeHtml(item.response?.summary?.title ?? item.summaryTitle)}</span>
-          <small>${escapeHtml(item.request?.targetType ?? item.targetType)} · ${escapeHtml(item.createdAt ?? item.completedAt ?? "")}</small>
-          <svg><use href="#icon-copy"></use></svg>
+          <span>${escapeHtml(item.response?.summary?.title ?? item.summaryTitle ?? "Untitled run")}</span>
+          <small>${escapeHtml(item.request?.targetType ?? item.targetType ?? "")} · ${escapeHtml(item.createdAt ?? item.completedAt ?? "")}</small>
+          <svg><use href="#icon-chevron"></use></svg>
         </button>
       `,
     )
@@ -286,10 +372,11 @@ function updateModelRoutes() {
 }
 
 function renderIssue(issue) {
+  const iconHref = CATEGORY_ICONS[issue.category] ?? AGENT_ICONS[issue.sourceAgent] ?? "#icon-review";
   return `
-    <article class="issue ${issue.severity}">
+    <article class="issue ${escapeHtml(issue.severity)}" data-category="${escapeHtml(issue.category)}">
       <div class="item-icon">
-        <svg><use href="#icon-review"></use></svg>
+        <svg><use href="${iconHref}"></use></svg>
       </div>
       <div class="issue-top">
         <span class="severity">${escapeHtml(issue.severity)}</span>
@@ -306,28 +393,33 @@ function renderIssue(issue) {
         <dd>${escapeHtml(issue.suggestion)}</dd>
       </dl>
       <footer title="${escapeHtml(issue.sourceAgent)} · ${escapeHtml(issue.sourceModel)}">
-        <svg><use href="#icon-check"></use></svg>
+        <span class="source-agent">${escapeHtml(issue.sourceAgent.replace("_reviewer", ""))}</span>
+        <svg class="chevron"><use href="#icon-chevron"></use></svg>
       </footer>
     </article>
   `;
 }
 
 function renderCall(call) {
+  const iconHref = AGENT_ICONS[call.agentRole] ?? "#icon-models";
   return `
-    <article class="call ${call.status}">
+    <article class="call ${escapeHtml(call.status)}">
       <div class="item-icon">
-        <svg><use href="#icon-models"></use></svg>
+        <svg><use href="${iconHref}"></use></svg>
       </div>
       <strong>${escapeHtml(call.agentRole)}</strong>
       <span>${escapeHtml(call.provider)} / ${escapeHtml(call.model)}</span>
-      <small>${call.latencyMs}ms · ${call.inputTokens} in · ${call.outputTokens} out</small>
+      <small>${formatLatency(call.latencyMs)} · ${call.inputTokens} in · ${call.outputTokens} out</small>
     </article>
   `;
 }
 
 function renderError(error) {
   issuesEl.className = "issues empty";
-  issuesEl.innerHTML = `<p>${escapeHtml(error?.message ?? String(error))}</p>`;
+  issuesEl.innerHTML = `
+    <p><strong style="display:block;color:var(--red);font-size:14px;font-weight:660;margin-bottom:4px;">Review failed</strong>
+    ${escapeHtml(error?.message ?? String(error))}</p>
+  `;
   callsEl.className = "calls empty";
   callsEl.innerHTML = "<p>本次 review 未完成。</p>";
 }
